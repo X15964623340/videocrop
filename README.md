@@ -100,15 +100,11 @@ Linux 上编译需要 GTK3 头文件（rfd 的文件对话框）：
 sudo apt-get install -y libgtk-3-dev pkg-config
 ```
 
-## 跨平台出包
+## 跨平台
 
-`.github/workflows/release.yml` 已配好矩阵构建：推一个 `v*` 标签，GitHub Actions 同时产出
-
-- Windows x64（`.exe`）
-- macOS Apple Silicon / Intel
-- Linux x64
-
-产物以 artifact 形式上传。要直接发布 Release，把最后一步换成 `softprops/action-gh-release` 即可（需要 `contents: write` 权限）。
+同一套代码在 Windows / macOS / Linux 上都能构建，本地 `cargo build --release` 得到的就是该平台的原生可执行文件，
+不需要额外运行时。正式分发时，建议用 CI 的矩阵构建一次性产出三平台产物（Windows x64、macOS Apple Silicon / Intel、
+Linux x64），避免手工交叉编译。
 
 ## 实现要点
 

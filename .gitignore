@@ -1,0 +1,8 @@
+target/
+dist/
+bin/
+*.exe
+*.log
+videocrop-error.log
+.DS_Store
+Thumbs.db

@@ -1,0 +1,39 @@
+[package]
+name = "videocrop"
+version = "0.1.0"
+edition = "2021"
+description = "批量视频裁剪 — 跨平台、纯本地运行的批量视频裁剪桌面工具"
+license = "MIT"
+repository = "https://github.com/X15964623340/videocrop"
+homepage = "https://github.com/X15964623340/videocrop"
+readme = "README.md"
+keywords = ["video", "crop", "ffmpeg", "batch", "gui"]
+categories = ["multimedia::video", "gui"]
+
+[lib]
+name = "videocrop"
+path = "src/lib.rs"
+
+[[bin]]
+name = "videocrop"
+path = "src/main.rs"
+
+[[bin]]
+name = "videocrop-cli"
+path = "src/bin/videocrop-cli.rs"
+
+[dependencies]
+eframe = "0.29"
+image = { version = "0.25", default-features = false, features = ["png"] }
+# 文件对话框默认走系统原生 API；Linux 下用 xdg-portal（纯 Rust，不需要 GTK 头文件）
+rfd = { version = "0.14", default-features = false, features = ["xdg-portal", "async-std"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+anyhow = "1"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = true
+opt-level = "s"
+panic = "abort"
